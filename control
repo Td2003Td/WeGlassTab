@@ -1,0 +1,11 @@
+Package: com.axs.weglasstab
+Name: 微信液态玻璃底栏
+Version: 5.2.0
+Architecture: iphoneos-arm
+Description: 微信底栏替换为液态玻璃悬浮效果（iOS 15+，巨魔）
+Maintainer: 小通
+Author: 小通
+Section: Axs-Tweaks
+Depends: mobilesubstrate
+Icon: https://axs66.github.io/pro/icon/weglasstab.png
+Sileodepiction: https://axs66.github.io/pro/sileodepiction/weglasstab/js.json

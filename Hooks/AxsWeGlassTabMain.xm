@@ -53,9 +53,9 @@ static UIView *axs_weglasstab_findTabBar(id controller) {
     if (![[AxsWeGlassTabConfig axs_weglasstab_shared] axs_weglasstab_isEnabled]) {
         return;
     }
-    UIView *tabBar = axs_weglasstab_findTabBar(self);
-    if (tabBar) {
-        [AxsWeGlassTabGlassView axs_weglasstab_attachToTabBar:tabBar];
+    UIView *tabBarView = axs_weglasstab_findTabBar(self);
+    if ([tabBarView isKindOfClass:[UITabBar class]]) {
+        [AxsWeGlassTabGlassView axs_weglasstab_attachToTabBar:(UITabBar *)tabBarView];
     }
 }
 
@@ -64,9 +64,9 @@ static UIView *axs_weglasstab_findTabBar(id controller) {
     if (![[AxsWeGlassTabConfig axs_weglasstab_shared] axs_weglasstab_isEnabled]) {
         return;
     }
-    UIView *tabBar = axs_weglasstab_findTabBar(self);
-    if (tabBar) {
-        [AxsWeGlassTabGlassView axs_weglasstab_attachToTabBar:tabBar];
+    UIView *tabBarView = axs_weglasstab_findTabBar(self);
+    if ([tabBarView isKindOfClass:[UITabBar class]]) {
+        [AxsWeGlassTabGlassView axs_weglasstab_attachToTabBar:(UITabBar *)tabBarView];
     }
 }
 

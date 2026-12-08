@@ -100,3 +100,25 @@ jobs:
           tag_name: v${{ steps.bump.outputs.package_version }}
           name: "微信液态玻璃底栏 v${{ steps.bump.outputs.package_version }}"
           files: ./packages/*.deb
+
+      - name: 企业微信通知-成功
+        if: success()
+        run: |
+          KEY="${{ secrets.WECOM_KEY }}"
+          [ -z "$KEY" ] && exit 0
+          VER="${{ steps.bump.outputs.package_version }}"
+          DEB=$(find ./packages -name "*.deb" -type f | head -1 | xargs basename 2>/dev/null || echo "未知")
+          CONTENT=$(printf '🟢【WeGlassTab 云编译成功】\n────────────\n📦 版本：v%s\n🔨 产物：%s\n🔗 Release：https://github.com/Td2003Td/WeGlassTab/releases/tag/v%s\n⏰ 时间：%s' "$VER" "$DEB" "$VER" "$(date '+%Y-%m-%d %H:%M:%S')")
+          curl -s -X POST "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=$KEY" \
+            -H 'Content-Type: application/json' \
+            -d "$(python3 -c 'import json,sys;print(json.dumps({"msgtype":"markdown","markdown":{"content":sys.argv[1]}},ensure_ascii=False))' "$CONTENT")" || true
+
+      - name: 企业微信通知-失败
+        if: failure()
+        run: |
+          KEY="${{ secrets.WECOM_KEY }}"
+          [ -z "$KEY" ] && exit 0
+          CONTENT=$(printf '🔴【WeGlassTab 云编译失败】\n────────────\n🔗 日志：https://github.com/Td2003Td/WeGlassTab/actions/runs/%s\n⏰ 时间：%s' "${{ github.run_id }}" "$(date '+%Y-%m-%d %H:%M:%S')")
+          curl -s -X POST "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=$KEY" \
+            -H 'Content-Type: application/json' \
+            -d "$(python3 -c 'import json,sys;print(json.dumps({"msgtype":"markdown","markdown":{"content":sys.argv[1]}},ensure_ascii=False))' "$CONTENT")" || true

@@ -40,7 +40,7 @@ static CGFloat const AxsWeGlassTabHeight = 56.0;
     return blur;
 }
 
-+ (void)axs_weglasstab_attachToTabBar:(UIView *)tabBar {
++ (void)axs_weglasstab_attachToTabBar:(UITabBar *)tabBar {
     if (!tabBar) return;
     dispatch_async(dispatch_get_main_queue(), ^{
         // 幂等：已附加则只更新 frame
@@ -118,7 +118,7 @@ static CGFloat const AxsWeGlassTabHeight = 56.0;
     });
 }
 
-+ (void)axs_weglasstab_detachFromTabBar:(UIView *)tabBar {
++ (void)axs_weglasstab_detachFromTabBar:(UITabBar *)tabBar {
     dispatch_async(dispatch_get_main_queue(), ^{
         for (UIView *v in tabBar.subviews) {
             if ([v.layer.name isEqualToString:AxsWeGlassTabGlassTag]) {
